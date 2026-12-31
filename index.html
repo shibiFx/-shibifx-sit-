@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shibi FX Gold EA — Four engines, one idea</title>
+<meta name="description" content="Shibi FX Gold EA for MetaTrader 5. Four swing-breakout engines for XAUUSD with built-in risk guards. Testing before trusting.">
+<style>
+  :root{--bg:#0d0f12;--card:#161a20;--line:#262c36;--text:#eef1f5;--muted:#9aa6b4;--gold:#e8b64c;--gold2:#c9932f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;border-bottom:1px solid var(--line)}
+  .logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .logo span{color:var(--gold)}
+  .hero{padding:72px 0 56px;text-align:center}
+  .hero h1{font-size:44px;line-height:1.15;margin-bottom:16px}
+  .hero h1 span{color:var(--gold)}
+  .hero p{color:var(--muted);font-size:18px;max-width:640px;margin:0 auto 28px}
+  .btn{display:inline-block;background:var(--gold);color:#141414;font-weight:700;padding:14px 30px;border-radius:10px;text-decoration:none}
+  .btn:hover{background:var(--gold2)}
+  .note{color:var(--muted);font-size:14px;margin-top:14px}
+  section{padding:52px 0;border-top:1px solid var(--line)}
+  h2{font-size:30px;margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:30px;max-width:680px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card .tag{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1.5px}
+  .card h3{margin:8px 0;font-size:19px}
+  .card p{color:var(--muted);font-size:15px}
+  .card .spec{margin-top:14px;font-size:13px;color:var(--text);border-top:1px solid var(--line);padding-top:12px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .step .num{width:36px;height:36px;border-radius:50%;background:var(--gold);color:#141414;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .price{text-align:center}
+  .price .amount{font-size:36px;font-weight:800;margin:10px 0}
+  .price .amount small{font-size:15px;color:var(--muted);font-weight:400}
+  .price ul{list-style:none;color:var(--muted);font-size:15px;margin:16px 0 22px;text-align:left}
+  .price ul li{padding:5px 0 5px 24px;position:relative}
+  .price ul li:before{content:"✓";color:var(--gold);position:absolute;left:0;font-weight:800}
+  .popular{border-color:var(--gold)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--muted);margin-top:10px;font-size:15px}
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:14px}
+  .disclaimer{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:22px}
+  @media(max-width:640px){.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">SHIBI<span>.FX</span></div></div></header>
+
+<div class="hero wrap">
+  <h1>Shibi FX <span>Gold EA</span></h1>
+  <p>Four swing-breakout engines for XAUUSD on MetaTrader 5 — each looking for swings of a different size, each with its own stop loss, trailing stop, and risk guards ON by default.</p>
+  <a class="btn" href="#pricing">See subscription plans</a>
+  <p class="note">Testing before trusting. No profit promises — ever.</p>
+</div>
+
+<section><div class="wrap">
+  <h2>Four engines, one idea</h2>
+  <p class="sub">Each engine reads H1 candles, finds the nearest unbroken swing high and swing low, and places pending stop orders with a defined stop loss and take profit in dollars. Once a trade moves into profit, the stop trails behind price.</p>
+  <div class="grid">
+    <div class="card"><div class="tag">ENGINE A</div><h3>Hourly, short-term</h3><p>Scans at the start of every hour and adds orders as nearer levels appear.</p><div class="spec">Swing 10 / 7 · looks back 50 candles</div></div>
+    <div class="card"><div class="tag">ENGINE B</div><h3>Session</h3><p>Trades 01:15 to 22:15 server time, once per swing level, and is flat by 22:15.</p><div class="spec">Swing 10 / 2 to 3 · looks back 36 candles</div></div>
+    <div class="card"><div class="tag">ENGINE C</div><h3>Medium swing</h3><p>Bigger swings. Pending orders expire after 15 hours and move to nearer levels.</p><div class="spec">Swing 7 / 5 · looks back 200 candles</div></div>
+    <div class="card"><div class="tag">ENGINE D</div><h3>Major structure</h3><p>The largest swings only. Pending orders expire after 55 hours.</p><div class="spec">Swing 26 / 20 · looks back 300 candles</div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Three steps, repeated by every engine.</p>
+  <div class="steps">
+    <div class="card step"><div class="num">1</div><h3>Find the level</h3><p>The EA reads H1 candles and finds the nearest unbroken swing high above price and swing low below it.</p></div>
+    <div class="card step"><div class="num">2</div><h3>Place the order</h3><p>A Buy Stop sits just under the swing high and a Sell Stop just above the swing low, each with a stop loss and take profit set in dollars.</p></div>
+    <div class="card step"><div class="num">3</div><h3>Trail the trade</h3><p>Once a trade is in profit by the start distance, the stop follows price at a fixed distance and moves only in set steps.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Built-in safety</h2>
+  <p class="sub">Guards are ON by default in the current version (v2.11). They exist to limit damage on bad days — they cannot remove risk.</p>
+  <div class="grid">
+    <div class="card"><h3>Daily loss limit</h3><p>ON by default at 5%. Halts trading for the day when equity falls by that percent.</p></div>
+    <div class="card"><h3>Maximum drawdown stop</h3><p>ON by default at 15%. The halt survives a terminal restart and is cleared deliberately by you.</p></div>
+    <div class="card"><h3>Spread filter</h3><p>All four engines skip new orders when the spread is above $0.80.</p></div>
+    <div class="card"><h3>Friday close</h3><p>Stops trading 120 minutes before the Friday session close.</p></div>
+    <div class="card"><h3>Year-end pause</h3><p>No new orders from 18 December to 4 January (can be switched off).</p></div>
+    <div class="card"><h3>Balance-based lots</h3><p>By default 0.01 lot per $1,000 of balance. Fixed lot and risk percent modes are available too.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2>Subscription</h2>
+  <p class="sub">One EA, licensed to your MT5 account number. Updates included while your subscription is active. Setup guides in English and Malayalam.</p>
+  <div class="price-grid">
+    <div class="card price"><div class="tag">MONTHLY</div><div class="amount">[PRICE]<small> / month</small></div>
+      <ul><li>Gold EA v2.11 (.ex5)</li><li>1 MT5 account license</li><li>Updates included</li><li>EN + Malayalam guides</li></ul>
+      <a class="btn" href="[CHECKOUT LINK]">Subscribe</a></div>
+    <div class="card price popular"><div class="tag">QUARTERLY</div><div class="amount">[PRICE]<small> / 3 months</small></div>
+      <ul><li>Gold EA v2.11 (.ex5)</li><li>1 MT5 account license</li><li>Updates included</li><li>EN + Malayalam guides</li></ul>
+      <a class="btn" href="[CHECKOUT LINK]">Subscribe</a></div>
+    <div class="card price"><div class="tag">YEARLY</div><div class="amount">[PRICE]<small> / year</small></div>
+      <ul><li>Gold EA v2.11 (.ex5)</li><li>1 MT5 account license</li><li>Updates included</li><li>EN + Malayalam guides</li></ul>
+      <a class="btn" href="[CHECKOUT LINK]">Subscribe</a></div>
+  </div>
+  <p class="note">After payment, send your MT5 account number to support and your licensed file will be prepared for that account.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Questions</h2>
+  <p class="sub">Honest answers before you subscribe.</p>
+  <details><summary>What do I need to run it?</summary><p>MetaTrader 5 on a hedging account, one XAUUSD chart, Algo Trading switched on, and a PC or VPS that stays online while markets are open.</p></details>
+  <details><summary>How much balance do I need?</summary><p>The default lot mode uses 0.01 lot per $1,000 of balance. Smaller balances mean the minimum lot is a larger share of your account, so drawdowns will feel bigger. Start on demo first and see how it behaves on your broker.</p></details>
+  <details><summary>Will it make daily profit?</summary><p>No EA can promise that, and this one does not. There will be losing days and losing months. Backtest results are not a guarantee of future performance.</p></details>
+  <details><summary>Can I use it on a prop firm account?</summary><p>Only if your firm's rules allow EAs, and only after checking their stop-loss and position limits against how this EA trades. Ask your firm in writing first.</p></details>
+  <details><summary>How do I get support?</summary><p>[TELEGRAM OR EMAIL] — include your MT5 account number and a screenshot of the issue.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="disclaimer"><strong>Risk disclaimer:</strong> Shibi FX Gold EA is a trading tool, not financial advice. Trading gold and other leveraged products involves substantial risk of loss and is not suitable for every investor. Backtest and demo results do not guarantee future performance. Never trade with money you cannot afford to lose.</div>
+  <p>© 2027 Shibi.Fx · Not financial advice. Trading involves risk.</p>
+</div></footer>
+</body>
+</html>
